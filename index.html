@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2nd PU, JEE & Cricket Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Daily Performance Planner</h1>
+    <p id="today-date"></p>
+  </header>
+
+  <main class="dashboard">
+    <!-- CARD 1: ACADEMICS (PUC / KCET / JEE) -->
+    <section class="card">
+      <h2>📚 Study Targets (PUC / KCET / JEE)</h2>
+      <div class="input-group">
+        <select id="exam-tag">
+          <option value="PUC">2nd PU</option>
+          <option value="KCET">KCET</option>
+          <option value="JEE">JEE</option>
+        </select>
+        <select id="subject-tag">
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Maths">Maths</option>
+          <option value="CS">CS</option>
+        </select>
+        <input type="text" id="study-input" placeholder="e.g., Electrostatics PYQs (2 hrs)" />
+        <button onclick="addTask('study')">Add</button>
+      </div>
+      <ul id="study-list" class="task-list"></ul>
+    </section>
+
+    <!-- CARD 2: CRICKET FITNESS & CORE -->
+    <section class="card">
+      <h2>🏏 Cricket Fitness & Core Strength</h2>
+      <div class="input-group">
+        <input type="text" id="fitness-input" placeholder="e.g., 3x60s Plank + Shuttle Runs" />
+        <button onclick="addTask('fitness')">Add</button>
+      </div>
+      <ul id="fitness-list" class="task-list"></ul>
+    </section>
+
+    <!-- CARD 3: ATHLETE DIET & HYDRATION -->
+    <section class="card">
+      <h2>🥗 Diet & Hydration</h2>
+      <div class="hydration-box">
+        <span>Water Intake: <strong id="water-count">0</strong> / 3500 ml</span>
+        <div>
+          <button onclick="updateWater(250)">+250 ml</button>
+          <button class="secondary" onclick="updateWater(-250)">-250 ml</button>
+        </div>
+      </div>
+      <div class="input-group">
+        <input type="text" id="diet-input" placeholder="e.g., Post-nets: 4 Egg whites + Banana" />
+        <button onclick="addTask('diet')">Add</button>
+      </div>
+      <ul id="diet-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <div class="reset-container">
+    <button class="danger" onclick="resetDay()">Start New Day (Clear Checkmarks & Water)</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
